@@ -97,7 +97,6 @@
 
           # Android
           ANDROID_USER_HOME = "${config.xdg.dataHome}/android";
-          ANDROID_HOME = "${config.xdg.dataHome}/android/sdk";
           ANDROID_AVD_HOME = "${config.xdg.dataHome}/android/avd";
 
           # CUDA (NVIDIA)
