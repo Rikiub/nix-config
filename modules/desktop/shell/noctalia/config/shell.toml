@@ -88,12 +88,45 @@ auto_locate = true
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = ["lockscreen-login-box@winit", "lockscreen-login-box@eDP-1"]
+widget_order = [
+    "lockscreen-login-box@winit",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@HDMI-A-1",
+]
 
 [lockscreen_widgets.grid]
 cell_size = 16
 major_interval = 4
 visible = true
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+box_height = 196.0
+box_width = 810.0
+cx = 1920.0
+cy = 1887.0
+output = "HDMI-A-1"
+placement_height = 2160.0
+placement_width = 3840.0
+rotation = 0.0
+type = "login_box"
+
+[lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+background_color = "surface_container"
+background_opacity = 0.88
+background_radius = 12.0
+center_password_text = false
+input_opacity = 1.0
+input_radius = 6.0
+layout = "regular"
+show_caps_lock = true
+show_keyboard_layout = true
+show_login_button = true
+show_media = true
+show_media_controls = true
+show_password_reveal = true
+show_session_buttons = true
+show_unlock_hint = true
+show_weather = true
 
 [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
 box_height = 196.0
@@ -118,6 +151,7 @@ show_caps_lock = true
 show_keyboard_layout = true
 show_login_button = true
 show_media = true
+show_media_controls = true
 show_password_reveal = true
 show_session_buttons = true
 show_unlock_hint = true
@@ -146,6 +180,7 @@ show_caps_lock = true
 show_keyboard_layout = true
 show_login_button = true
 show_media = true
+show_media_controls = true
 show_password_reveal = true
 show_session_buttons = true
 show_unlock_hint = true
@@ -181,6 +216,9 @@ pinned = [
     "firefox.webapp-57c138ad-1251-4f02-bf71-c3e3b6f3e06a",
     "firefox.webapp-06c6a44c-875e-4786-a728-6f01ed3c12c1",
     "org.kde.elisa",
+    "com.mitchellh.ghostty",
+    "firefox.webapp-0d9c97da-dab2-4737-af75-5fa4a0643bbb",
+    "firefox.webapp-a2a5d41a-52f1-435d-b54f-6b5f64723f51",
 ]
 
 [shell.screenshot]
@@ -200,13 +238,13 @@ builtin_ids = ["gtk3", "gtk4", "kcolorscheme", "niri", "qt"]
 directory = "/home/rikiub/Imagenes/Personal/Wallpapers"
 
 [wallpaper.default]
-path = "/home/rikiub/Imagenes/Personal/Wallpapers/camille-orgel-LFUENr5bh1A-unsplash.jpg"
+path = "/home/rikiub/Imagenes/Personal/Wallpapers/jei-lee-YTV-GHH9VpQ-unsplash.png"
 
 [wallpaper.last]
-path = "/home/rikiub/Imagenes/Personal/Wallpapers/camille-orgel-LFUENr5bh1A-unsplash.jpg"
+path = "/home/rikiub/Imagenes/Personal/Wallpapers/jei-lee-YTV-GHH9VpQ-unsplash.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/rikiub/Imagenes/Personal/Wallpapers/camille-orgel-LFUENr5bh1A-unsplash.jpg"
+path = "/home/rikiub/Imagenes/Personal/Wallpapers/jei-lee-YTV-GHH9VpQ-unsplash.png"
 
 [weather]
 enabled = false
