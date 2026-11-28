@@ -4,6 +4,7 @@
     includes = with den.aspects; [
       # AI
       opencode
+      llm-agents
 
       # Editor
       zed-editor # GUI
