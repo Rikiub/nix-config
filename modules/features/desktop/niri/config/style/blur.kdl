@@ -7,7 +7,7 @@ blur {
 }
 
 window-rule {
-    match app-id="(?i)(ghostty|zed|discord|nautilus|dolphin|heroic|okular|elisa)"
+    match app-id="(?i)(ghostty|zed|discord|nautilus|dolphin|heroic|okular|elisa|ark|filelight|clock|recorder|kalk)"
     opacity 0.9
 
     background-effect {
