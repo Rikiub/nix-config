@@ -22,7 +22,7 @@ binds {
 		hotkey-overlay-title="Toggle Control Center" \
 		{ spawn "noctalia" "msg" "panel-toggle" "control-center"; }
 
-	Mod+Shift+M \
+	Mod+Ctrl+Shift+D \
 		hotkey-overlay-title="Toggle Theme Mode" \
 		{ spawn "noctalia" "msg" "theme-mode-toggle"; }
 
