@@ -1,5 +1,5 @@
 {
-  den.aspects.system.misc.nixos = { ... }: {
+  den.aspects.system.branding.nixos = { ... }: {
     # Metadata
     system.nixos.label = "NixOS";
 
