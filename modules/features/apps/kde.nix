@@ -57,7 +57,10 @@
 
     dolphin = {
       nixos = { pkgs, ... }: {
-        services.udisks2.enable = true; # For show drives
+        services = {
+          udisks2.enable = true; # Show available drives
+          gvfs.enable = true; # MTP and others support
+        };
 
         # Fix "Open With" menu
         environment.etc."xdg/menus/applications.menu".source =
