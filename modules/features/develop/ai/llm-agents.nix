@@ -9,6 +9,6 @@
       freebuff
     ];
 
-    programs.git.ignores = [ ".freebuff" ];
+    programs.git.ignores = [ ".freebuff/" ];
   };
 }
