@@ -1,22 +1,12 @@
+# Internationalisation properties
+
 {
   den.aspects.system.locale.nixos = { ... }: {
-    # Set your time zone.
-    time.timeZone = "America/Caracas";
+    i18n = {
+      defaultLocale = "es_VE.UTF-8";
 
-    # Select internationalisation properties.
-    i18n.defaultLocale = "es_VE.UTF-8";
-
-    i18n.extraLocaleSettings = {
-      LC_COLLATE = "C";
+      extraLocales = "all"; # Include all locales
+      extraLocaleSettings.LC_COLLATE = "C"; # Use standard sorting
     };
-
-    # Configure keymap
-    services.xserver.xkb = {
-      layout = "us";
-      variant = "altgr-intl";
-    };
-
-    # Configure console keymap
-    console.keyMap = "us";
   };
 }

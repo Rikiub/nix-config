@@ -5,7 +5,7 @@
   };
 
   den.aspects.llm-agents.homeManager = { pkgs, ... }: {
-    home.packages = with inputs.llm-agents.packages.${pkgs.system}; [
+    home.packages = with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       freebuff
     ];
   };

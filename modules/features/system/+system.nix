@@ -5,7 +5,11 @@
       # Core
       bootloader
       kernel
+
+      keymap
+      timezone
       locale
+
       misc
       vm
 
