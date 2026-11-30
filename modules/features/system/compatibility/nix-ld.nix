@@ -1,4 +1,4 @@
-# Improve compability with apps
+# Improve compatibility with external binaries
 
 {
   den.aspects.system.nix-ld.nixos = { pkgs, ... }: {
