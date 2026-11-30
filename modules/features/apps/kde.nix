@@ -59,7 +59,9 @@
       nixos = { pkgs, ... }: {
         services = {
           udisks2.enable = true; # Show available drives
-          gvfs.enable = true; # MTP and others support
+          udev.packages = with pkgs; [
+            libmtp.out # MTP support
+          ];
         };
 
         # Fix "Open With" menu
