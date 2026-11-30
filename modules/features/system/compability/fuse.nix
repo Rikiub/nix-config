@@ -1,7 +1,8 @@
+# Compability wrapper for fuse2
+# Neccesary for mount in restic and others
+
 {
   den.aspects.system.fuse.nixos = { lib, pkgs, ... }: {
-    # Compability wrapper for fuse2
-    # Neccesary for mount in restic and others
     security.wrappers.fusermount = {
       setuid = true;
       owner = "root";
