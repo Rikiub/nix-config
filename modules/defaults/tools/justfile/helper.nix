@@ -5,34 +5,34 @@
   den.default.homeManager =
     { pkgs, user, ... }:
     let
-      command_name = "flake";
       justfile = "${user.flakeDirectory}/justfile";
+      flakeCmd = pkgs.writeShellApplication {
+        name = "flake";
+        runtimeInputs = with pkgs; [ just ];
+        text = ''
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          if [[ -f "${justfile}" ]]; then
+            exec just -f "${justfile}" "$@"
+          fi
+
+          printf 'Error: no justfile found in: "${justfile}"' >&2
+          exit 1
+        '';
+      };
     in
     {
       home.packages = [
         # Helper command
-        (pkgs.writeShellApplication {
-          name = command_name;
-          runtimeInputs = with pkgs; [ just ];
-          text = ''
-            #!/usr/bin/env bash
-            set -euo pipefail
-
-            if [[ -f "${justfile}" ]]; then
-              exec just -f "${justfile}" "$@"
-            fi
-
-            printf 'Error: no justfile found in: "${justfile}"' >&2
-            exit 1
-          '';
-        })
+        flakeCmd
 
         # Carapace dependencies
         pkgs.jq
       ];
 
       # Carapace completions
-      xdg.configFile."carapace/specs/${command_name}.yaml" =
+      xdg.configFile."carapace/specs/${flakeCmd.name}.yaml" =
         let
           flakeShow = "nix flake show --json ${user.flakeDirectory}";
 
@@ -45,7 +45,7 @@
         in
         {
           text = lib.generators.toYAML { } {
-            name = command_name;
+            name = flakeCmd.name;
             run = [
               "just"
               "--justfile"
