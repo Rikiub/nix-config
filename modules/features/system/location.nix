@@ -1,7 +1,7 @@
 # GeoClue patched for iwd
 
 {
-  den.aspects.system.geoclue.nixos = { config, ... }: {
+  den.aspects.system.location.nixos = { config, ... }: {
     # Set geoclue to find current location
     location.provider = "geoclue2";
 

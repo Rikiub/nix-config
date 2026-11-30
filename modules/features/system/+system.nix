@@ -4,20 +4,16 @@
     includes = with den.aspects.system; [
       # Core
       bootloader
+      compatibility
+      region
+
+      # Others
+      branding
       kernel
-
-      keymap
-      timezone
-      locale
-
-      misc
-      vm
-
-      # Programs
-      fuse
-      nix-ld
+      location
       ssh
       sudo
+      vm
     ];
   };
 }
