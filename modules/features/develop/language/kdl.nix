@@ -1,33 +1,40 @@
 {
-  den.aspects.kdl.homeManager = { pkgs, ... }: {
-    home.packages = with pkgs; [ kdlfmt ];
+  den.aspects.kdl.homeManager =
+    { pkgs, ... }:
+    let
+      packages = with pkgs; [ kdlfmt ];
+    in
+    {
+      # Editor Integration
+      programs = {
+        zed-editor = {
+          extraPackages = packages;
+          extensions = [ "kdl" ];
 
-    # Editor Integration
-    programs = {
-      zed-editor = {
-        extensions = [ "kdl" ];
-        userSettings = {
-          languages.Kdl.formatter.external = {
-            command = "kdlfmt";
-            arguments = [
-              "format"
-              "-"
-            ];
+          userSettings = {
+            languages.Kdl.formatter.external = {
+              command = "kdlfmt";
+              arguments = [
+                "format"
+                "-"
+              ];
+            };
           };
         };
-      };
 
-      fresh-editor = {
-        settings = {
-          languages.kdl.formatter = {
-            command = "kdlfmt";
-            args = [
-              "format"
-              "-"
-            ];
+        fresh-editor = {
+          extraPackages = packages;
+
+          settings = {
+            languages.kdl.formatter = {
+              command = "kdlfmt";
+              args = [
+                "format"
+                "-"
+              ];
+            };
           };
         };
       };
     };
-  };
 }

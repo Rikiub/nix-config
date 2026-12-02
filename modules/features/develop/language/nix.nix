@@ -17,6 +17,12 @@
         ...
       }:
       let
+        packages = with pkgs; [
+          nixd # LSP
+          nil # LSP
+          nixfmt # Nix Formatter
+        ];
+
         lsp = {
           nixd = {
             formatting.command = [ "nixfmt" ];
@@ -33,16 +39,10 @@
         };
       in
       {
-        home.packages = with pkgs; [
-          nixd # LSP
-          nil # LSP
-          nixfmt # Nix Formatter
-          statix # Nix Linter
-        ];
-
         # Editor Integration
         programs = {
           zed-editor = {
+            extraPackages = packages;
             extensions = [ "nix" ];
             userSettings = {
               lsp = {
@@ -52,21 +52,24 @@
             };
           };
 
-          fresh-editor.settings = {
-            lsp.nix = [
-              {
-                enabled = true;
-                auto_start = true;
-                command = "nil";
-                initialization_options = lsp.nil;
-              }
-              {
-                enabled = true;
-                auto_start = true;
-                command = "nixd";
-                initialization_options = lsp.nixd;
-              }
-            ];
+          fresh-editor = {
+            extraPackages = packages;
+            settings = {
+              lsp.nix = [
+                {
+                  enabled = true;
+                  auto_start = true;
+                  command = "nil";
+                  initialization_options = lsp.nil;
+                }
+                {
+                  enabled = true;
+                  auto_start = true;
+                  command = "nixd";
+                  initialization_options = lsp.nixd;
+                }
+              ];
+            };
           };
         };
       };

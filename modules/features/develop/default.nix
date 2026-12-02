@@ -5,9 +5,8 @@
       # AI
       llm-agents
 
-      # Editor
-      zed-editor # GUI
-      fresh-editor # TUI
+      # Editors
+      editor
 
       # Language
       # kdl
@@ -16,9 +15,11 @@
       nodejs
       python
 
+      # VCS
+      git
+
       # Tools
       direnv
-      git
       just
     ];
   };
