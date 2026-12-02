@@ -7,38 +7,46 @@
       programs.uv.enable = true; # Python Toolchain
     };
 
-    editor.homeManager = { pkgs, ... }: {
-      # Editor Integration
-      programs = {
-        zed-editor = {
-          extraPackages = with pkgs; [ ty ];
-          extensions = [ "python" ];
+    editor.homeManager =
+      { pkgs, ... }:
+      let
+        packages = with pkgs; [
+          ty
+          ruff
+        ];
+      in
+      {
+        # Editor Integration
+        programs = {
+          zed-editor = {
+            extraPackages = packages;
+            extensions = [ "python" ];
 
-          userSettings = {
-            languages.Python.language_servers = [
-              "ty"
-              "!basedpyright"
-              "!pyrefly"
-              "..."
-            ];
+            userSettings = {
+              languages.Python.language_servers = [
+                "ty"
+                "!basedpyright"
+                "!pyrefly"
+                "..."
+              ];
+            };
           };
-        };
 
-        fresh-editor = {
-          extraPackages = with pkgs; [ ty ];
+          fresh-editor = {
+            extraPackages = packages;
 
-          settings = {
-            lsp.python = [
-              {
-                enabled = true;
-                auto_start = true;
-                command = "ty";
-                args = [ "server" ];
-              }
-            ];
+            settings = {
+              lsp.python = [
+                {
+                  enabled = true;
+                  auto_start = true;
+                  command = "ty";
+                  args = [ "server" ];
+                }
+              ];
+            };
           };
         };
       };
-    };
   };
 }
