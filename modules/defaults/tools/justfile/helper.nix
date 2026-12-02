@@ -1,9 +1,14 @@
 # Helper to access flake justfile from anywhere
 
-{ lib, ... }:
 {
   den.default.homeManager =
-    { pkgs, user, ... }:
+    {
+      pkgs,
+      user,
+      lib,
+      config,
+      ...
+    }:
     let
       justfile = "${user.flakeDirectory}/justfile";
       flakeCmd = pkgs.writeShellApplication {
@@ -23,57 +28,61 @@
       };
     in
     {
-      home.packages = [
-        # Helper command
-        flakeCmd
-
-        # Carapace dependencies
-        pkgs.jq
-      ];
-
-      # Carapace completions
-      xdg.configFile."carapace/specs/${flakeCmd.name}.yaml" =
-        let
-          flakeShow = "nix flake show --json ${user.flakeDirectory}";
-
-          hosts = [
-            "$(${flakeShow} | jq --raw-output '.nixosConfigurations | keys[]')"
-          ];
-          devShells = [
-            "$(${flakeShow} | jq --raw-output '.devShells.[] | keys[]')"
-          ];
-        in
+      config = lib.mkMerge [
         {
-          text = lib.generators.toYAML { } {
-            inherit (flakeCmd) name;
-            run = [
-              "just"
-              "--justfile"
-              "${justfile}"
-            ];
-            commands = [
-              {
-                name = "switch";
-                description = "Build and activate the new configuration";
-                completion.positional = [ hosts ];
-              }
-              {
-                name = "test";
-                description = "Build and activate the new configuration (until next reboot)";
-                completion.positional = [ hosts ];
-              }
-              {
-                name = "develop";
-                description = "Shell to a build environment";
-                completion.positional = [ devShells ];
-              }
-              {
-                name = "git";
-                description = "Run git on flake directory";
-                run = [ "git" ];
-              }
-            ];
-          };
-        };
+          # Add helper command
+          home.packages = [ flakeCmd ];
+        }
+
+        (lib.mkIf config.programs.carapace.enable {
+          # Carapace dependencies
+          home.packages = with pkgs; [ jq ];
+
+          # Carapace completions
+          xdg.configFile."carapace/specs/${flakeCmd.name}.yaml" =
+            let
+              flakeShow = "nix flake show --json ${user.flakeDirectory}";
+
+              hosts = [
+                "$(${flakeShow} | jq --raw-output '.nixosConfigurations | keys[]')"
+              ];
+              devShells = [
+                "$(${flakeShow} | jq --raw-output '.devShells.[] | keys[]')"
+              ];
+            in
+            {
+              text = lib.generators.toYAML { } {
+                inherit (flakeCmd) name;
+                run = [
+                  "just"
+                  "--justfile"
+                  "${justfile}"
+                ];
+                commands = [
+                  {
+                    name = "switch";
+                    description = "Build and activate the new configuration";
+                    completion.positional = [ hosts ];
+                  }
+                  {
+                    name = "test";
+                    description = "Build and activate the new configuration (until next reboot)";
+                    completion.positional = [ hosts ];
+                  }
+                  {
+                    name = "develop";
+                    description = "Shell to a build environment";
+                    completion.positional = [ devShells ];
+                  }
+                  {
+                    name = "git";
+                    description = "Run git on flake directory";
+                    run = [ "git" ];
+                  }
+                ];
+              };
+            };
+        })
+      ];
     };
 }
