@@ -43,6 +43,12 @@
                   command = "ty";
                   args = [ "server" ];
                 }
+                {
+                  enabled = true;
+                  auto_start = true;
+                  command = "ruff";
+                  args = [ "server" ];
+                }
               ];
             };
           };
