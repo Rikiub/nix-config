@@ -35,7 +35,7 @@
             };
             Settings = {
               AutoConnect = true;
-              AddressRandomization = true;
+              AddressRandomization = true; # Aleatorize MAC Address
             };
           };
         };
