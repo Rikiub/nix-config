@@ -1,6 +1,6 @@
 {
   den.aspects.hardware.nvidia.nixos = { pkgs, ... }: {
-    environment.systemPackages = with pkgs; [ nvtopPackages.nvidia ];
+    environment.systemPackages = with pkgs; [ nvtop ];
 
     # Add CUDA cache
     nix.settings = {
