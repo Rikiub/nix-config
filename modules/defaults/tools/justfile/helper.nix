@@ -45,7 +45,7 @@
         in
         {
           text = lib.generators.toYAML { } {
-            name = flakeCmd.name;
+            inherit (flakeCmd) name;
             run = [
               "just"
               "--justfile"
