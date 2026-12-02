@@ -35,19 +35,16 @@
         }
 
         (lib.mkIf config.programs.carapace.enable {
-          # Carapace dependencies
-          home.packages = with pkgs; [ jq ];
-
           # Carapace completions
           xdg.configFile."carapace/specs/${flakeCmd.name}.yaml" =
             let
               flakeShow = "nix flake show --json ${user.flakeDirectory}";
 
               hosts = [
-                "$(${flakeShow} | jq --raw-output '.nixosConfigurations | keys[]')"
+                "$(${flakeShow} | ${pkgs.jq}/bin/jq --raw-output '.nixosConfigurations | keys[]')"
               ];
               devShells = [
-                "$(${flakeShow} | jq --raw-output '.devShells.[] | keys[]')"
+                "$(${flakeShow} | ${pkgs.jq}/bin/jq --raw-output '.devShells.[] | keys[]')"
               ];
             in
             {
