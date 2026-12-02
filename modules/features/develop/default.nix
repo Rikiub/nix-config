@@ -3,7 +3,6 @@
   den.aspects.develop = {
     includes = with den.aspects; [
       # AI
-      opencode
       llm-agents
 
       # Editor
