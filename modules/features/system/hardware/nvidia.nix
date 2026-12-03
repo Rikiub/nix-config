@@ -14,6 +14,8 @@
 
     # Configure NVIDIA Grapchics
     hardware.nvidia = {
+      nvidiaSettings = false; # GUI App
+
       open = true;
       modesetting.enable = true;
       powerManagement = {
