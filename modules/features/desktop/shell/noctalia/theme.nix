@@ -33,7 +33,7 @@
       };
       platformTheme = {
         name = "kde";
-        # package = pkgs.qtengine;
+        package = null;
       };
     };
   };
