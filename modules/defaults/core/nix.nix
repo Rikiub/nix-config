@@ -3,7 +3,7 @@
 {
   den.default.nixos = { ... }: {
     nix.settings = {
-      # Remove warning because is verbose and unnecesary
+      # Remove warning because is verbose
       warn-dirty = false;
 
       experimental-features = [
