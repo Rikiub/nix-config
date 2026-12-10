@@ -76,6 +76,11 @@
                     description = "Run git on flake directory";
                     run = [ "git" ];
                   }
+                  {
+                    name = "open";
+                    description = "Open configuration directory in application";
+                    completion.positional = [ [ "$executables" ] ];
+                  }
                 ];
               };
             };
