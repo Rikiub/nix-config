@@ -25,7 +25,6 @@
 
       profiles.default = {
         search = {
-          force = true;
           engines = {
             "Brave Search" = {
               urls = [ { template = "https://search.brave.com/search?q={searchTerms}"; } ];
@@ -36,8 +35,8 @@
         };
 
         settings = {
-          "browser.toolbars.bookmarks.visibility" = "never";
-          "sidebar.verticalTabs" = true;
+          "browser.toolbars.bookmarks.visibility" = "never"; # Remove bookmarks
+          "sidebar.verticalTabs" = true; # Vertical Tabs
           "browser.tabs.inTitlebar" = 0; # Remove CSD
           "browser.taskbarTabs.enabled" = true; # PWAs
         };
