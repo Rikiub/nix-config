@@ -105,12 +105,6 @@ git *args:
 status:
     @git status --short
 
-[doc("Restore flake tree files")]
-[group("git")]
-restore:
-    @git restore --staged .
-    @git restore .
-
 [doc("Show commit graph")]
 [group("git")]
 log max="20":
@@ -122,3 +116,9 @@ save message="auto-commit":
     @git add .
     -git commit -m "{{ message }}"
     -git push
+
+[doc("Restore flake tree files")]
+[group("git")]
+restore:
+    @git restore --staged .
+    @git restore .
