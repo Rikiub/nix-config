@@ -105,6 +105,12 @@ git *args:
 status:
     @git status --short
 
+[doc("Restore flake tree files")]
+[group("git")]
+restore:
+    @git restore --staged .
+    @git restore .
+
 [doc("Show commit graph")]
 [group("git")]
 log max="20":
