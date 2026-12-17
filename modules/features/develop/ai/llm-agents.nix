@@ -5,7 +5,10 @@
   };
 
   den.aspects.llm-agents = {
-    includes = with den.aspects; [ opencode ];
+    includes = with den.aspects; [
+      opencode
+      pi-agent
+    ];
 
     homeManager = { pkgs, ... }: {
       home.packages = with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
