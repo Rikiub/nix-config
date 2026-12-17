@@ -25,8 +25,8 @@
         obsidian = pkgs.fetchFromGitHub {
           owner = "obsidianmd";
           repo = "obsidian-skills";
-          rev = "79e85b73ef041fdfb6437ab3824e2fe29eda9244"; # tag: 1.2.3
-          hash = "sha256-uz6ABXOX1uxFAy8xLIuXEMGPuk9/MDKnQJLeKnVj7t4=";
+          rev = "43d0e1faa2c671b07264cfd5e2406d6f5745eba5"; # tag: 1.2.4
+          hash = "sha256-Xk2U/52txz+Yei9IW0Uv24PmZIDKpasWYjt/bURRzKs=";
         };
       };
     };
