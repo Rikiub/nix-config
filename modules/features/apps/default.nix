@@ -7,6 +7,7 @@
       firefox
       ghostty
       obsidian
+      syncthing
     ];
   };
 }
