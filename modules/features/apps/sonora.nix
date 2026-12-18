@@ -6,7 +6,7 @@
     sonora.url = "github:sonorahq/sonora/stable";
   };
 
-  den.aspects.sonara = {
+  den.aspects.sonora = {
     homeManager = { ... }: {
       imports = [ inputs.sonora.homeModules.default ];
 

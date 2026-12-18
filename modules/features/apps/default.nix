@@ -8,7 +8,7 @@
       firefox
       ghostty
       obsidian
-      sonara
+      sonora
       syncthing
     ];
   };
