@@ -1,4 +1,4 @@
-#
+# Music Player
 
 { inputs, ... }:
 {
@@ -7,13 +7,6 @@
   };
 
   den.aspects.sonara = {
-    nixos = { ... }: {
-      nix.settings = {
-        extra-substituters = [ "https://sonora.cachix.org" ];
-        extra-trusted-public-keys = [ "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q=" ];
-      };
-    };
-
     homeManager = { ... }: {
       imports = [ inputs.sonora.homeModules.default ];
 
@@ -21,12 +14,23 @@
         enable = true;
         settings = {
           appearance.theme = "system";
+          playback.gapless = true;
           general = {
             provider = "youtube";
             adaptive_menu = true;
           };
-          playback.gapless = true;
+          discord = {
+            presence = true;
+            show_album = false;
+          };
         };
+      };
+    };
+
+    nixos = { ... }: {
+      nix.settings = {
+        extra-substituters = [ "https://sonora.cachix.org" ];
+        extra-trusted-public-keys = [ "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q=" ];
       };
     };
   };
