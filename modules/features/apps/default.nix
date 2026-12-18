@@ -4,6 +4,7 @@
     includes = with den.aspects; [
       kde.apps
       discord
+      filelight
       firefox
       ghostty
       obsidian

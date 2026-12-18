@@ -23,7 +23,6 @@
             kamoso # Camera
             krecorder # Recorder
             # merkuro # Calendar
-            filelight # Disk Usage
           ]);
 
         # Set default apps
