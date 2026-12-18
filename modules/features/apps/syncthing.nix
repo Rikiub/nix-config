@@ -23,10 +23,13 @@
       pkgs' = pkgs.extend fixedQtutilities;
     in
     {
-      # GUI / Tray
-      home.packages = with pkgs'; [ syncthingtray ];
-
-      # Daemon
-      services.syncthing.enable = true;
+      # Daemon / Tray
+      services.syncthing = {
+        enable = true;
+        tray = {
+          enable = true;
+          package = pkgs'.syncthingtray;
+        };
+      };
     };
 }
