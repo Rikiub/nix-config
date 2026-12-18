@@ -18,10 +18,8 @@
 
           general = {
             provider = "youtube";
-            adaptive_menu = true;
-
-            launch_at_login = true;
             startup = "songs";
+            adaptive_menu = true;
           };
           discord = {
             presence = true;
