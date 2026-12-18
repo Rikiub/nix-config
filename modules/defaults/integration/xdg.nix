@@ -101,6 +101,9 @@
 
           # CUDA (NVIDIA)
           CUDA_CACHE_PATH = "${config.xdg.cacheHome}/nv";
+
+          # Agents
+          PI_CODING_AGENT_DIR = "${config.xdg.configHome}/pi/agent";
         };
       };
     };
