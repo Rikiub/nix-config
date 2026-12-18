@@ -20,9 +20,12 @@
       programs.sonora = {
         enable = true;
         settings = {
-          general.provider = "youtube";
-          playback.gapless = true;
           appearance.theme = "system";
+          general = {
+            provider = "youtube";
+            adaptive_menu = true;
+          };
+          playback.gapless = true;
         };
       };
     };
