@@ -17,7 +17,6 @@
             haruna # Video Player
           ])
           ++ (with pkgs.kdePackages; [
-            elisa # Music Player
             koko # Image Viewer
             okular # PDF Viewer
             kalk # Calculator
@@ -35,6 +34,10 @@
           "application/pdf" = "org.kde.okular.desktop";
         };
       };
+    };
+
+    elisa.homeManager = { pkgs, ... }: {
+      home.packages = with pkgs; [ elisa ];
     };
 
     partition-manager = {
