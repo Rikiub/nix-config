@@ -8,6 +8,7 @@
       inputs,
       pkgs,
       user,
+      config,
       ...
     }:
     {
@@ -15,9 +16,12 @@
 
       sops = {
         defaultSopsFile = "${user.flakeDirectory}/secrets/shared.yaml";
-        age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+        age = {
+          sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
+          keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
+        };
       };
 
-      environment.systemPackages = with pkgs; [ sops ];
+      home.packages = with pkgs; [ sops ];
     };
 }
