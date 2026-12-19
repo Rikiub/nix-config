@@ -1,11 +1,11 @@
+{ inputs, ... }:
 {
   flake-file.inputs = {
     sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  flake.default.homeManager =
+  den.default.homeManager =
     {
-      inputs,
       pkgs,
       user,
       config,

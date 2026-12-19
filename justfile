@@ -53,11 +53,6 @@ test host="":
 rollback:
     nh os rollback .
 
-[doc("Edit sops secrets")]
-[group("interactive")]
-secrets:
-    -@cd secrets/ && sops shared.yaml
-
 [doc("Build and run NixOS VM image of current host")]
 [group("nixos")]
 vm:
@@ -80,6 +75,13 @@ check:
 [group("quality")]
 format:
     nix fmt
+
+# security
+
+[doc("Edit sops secrets")]
+[group("security")]
+secrets:
+    -@cd secrets/ && sops shared.yaml
 
 # misc
 
