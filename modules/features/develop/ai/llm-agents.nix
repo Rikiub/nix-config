@@ -7,15 +7,15 @@
   den.aspects.llm-agents = {
     includes = with den.aspects; [
       opencode
-      pi-agent
     ];
 
     homeManager = { inputs', ... }: {
       home.packages = with inputs'.llm-agents.packages; [
         freebuff
       ];
-
-      programs.git.ignores = [ ".freebuff/" ];
+      programs.git.ignores = [
+        ".freebuff/"
+      ];
     };
   };
 }
