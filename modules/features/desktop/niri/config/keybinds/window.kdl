@@ -2,6 +2,9 @@ binds {
     // Close
     Mod+Q { close-window; }
 
+    // Tabs
+	Mod+C { toggle-column-tabbed-display; }
+
     // Focus
 	Mod+Left  { focus-column-left; }
 	Mod+Down  { focus-window-or-workspace-down; }
