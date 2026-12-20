@@ -80,8 +80,8 @@ format:
 
 [doc("Edit sops secrets")]
 [group("security")]
-secrets:
-    -@cd secrets/ && sops shared.yaml
+secrets file="shared.yaml":
+    -@cd secrets/ && sops {{ file }}
 
 # misc
 

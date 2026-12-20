@@ -5,23 +5,26 @@
   };
 
   den.default.homeManager =
-    {
-      pkgs,
-      user,
-      config,
-      ...
-    }:
+    { pkgs, config, ... }:
     {
       imports = [ inputs.sops-nix.homeManagerModules.sops ];
+      home.packages = with pkgs; [ sops ];
 
       sops = {
-        defaultSopsFile = "${user.flakeDirectory}/secrets/shared.yaml";
+        defaultSopsFile = ../../secrets/shared.yaml;
+        defaultSopsFormat = "yaml";
+
         age = {
           sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
           keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
         };
       };
 
-      home.packages = with pkgs; [ sops ];
+      sops.secrets."env" = {
+        format = "dotenv";
+        key = "";
+        sopsFile = ../../secrets/shared.env;
+      };
+      systemd.user.services.flake.serviceConfig.EnvironmentFile = config.sops.secrets."env".path;
     };
 }
