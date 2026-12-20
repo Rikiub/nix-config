@@ -14,7 +14,7 @@
         };
       };
 
-      # Write env file to \
+      # Load .env file
       systemd.user.services.load-sops-env = {
         Install.WantedBy = [ "default.target" ];
         Service = {
