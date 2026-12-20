@@ -6,12 +6,14 @@
     };
 
     # Backups Service
+    sops.secrets."restic/obsidian" = { };
+
     services.restic = {
       enable = true;
 
       backups.obsidian = {
         repository = "${host.dataDrive.backups}/Restic/Obsidian";
-        passwordFile = "${config.xdg.configHome}/restic/obsidian";
+        passwordFile = config.sops.secrets."restic/obsidian".path;
 
         paths = [ "${host.dataDrive.home}/Documentos/Obsidian" ];
         initialize = true;
