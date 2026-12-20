@@ -2,13 +2,14 @@
   den.aspects.rikiub.homeManager =
     { config, pkgs, ... }:
     let
+      fileName = "secrets";
       secretName = "rikiub-env";
     in
     {
       sops = {
-        defaultSopsFile = ./secrets.yaml;
+        defaultSopsFile = ./${fileName}.yaml;
         secrets.${secretName} = {
-          sopsFile = ./secrets.env;
+          sopsFile = ./${fileName}.env;
           format = "dotenv";
           key = "";
         };
