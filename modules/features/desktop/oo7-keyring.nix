@@ -6,8 +6,8 @@
     security = {
       polkit.enable = true;
       pam.services = {
-        greetd.oo7.enable = true;
         login.oo7.enable = true;
+        greetd.oo7.enable = true;
       };
     };
   };
