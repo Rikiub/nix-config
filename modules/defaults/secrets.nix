@@ -4,7 +4,7 @@
     sops-nix.url = "github:Mic92/sops-nix";
   };
 
-  den.aspects.rikiub.homeManager = { pkgs, config, ... }: {
+  den.default.homeManager = { pkgs, config, ... }: {
     imports = [ inputs.sops-nix.homeManagerModules.sops ];
 
     sops = {
