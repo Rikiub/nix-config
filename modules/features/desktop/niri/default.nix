@@ -2,9 +2,9 @@
 {
   den.aspects.desktop.niri = {
     includes = with den.aspects; [
+      desktop.core
       noctalia.shell
       noctalia.greeter
-      oo7
     ];
 
     nixos = { ... }: {
