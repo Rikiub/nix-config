@@ -8,9 +8,9 @@
       sops = {
         defaultSopsFile = ./secrets.yaml;
         secrets.${secretName} = {
+          sopsFile = ./secrets.env;
           format = "dotenv";
           key = "";
-          sopsFile = ./secrets.env;
         };
       };
 
