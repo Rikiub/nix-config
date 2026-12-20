@@ -5,9 +5,15 @@
     {
       home ? null,
       user,
+      pkgs,
       ...
     }:
     {
+      home.packages = with pkgs; [
+        just
+        sops
+      ];
+
       programs.topgrade = {
         enable = true;
         settings = {
