@@ -28,6 +28,7 @@
           extraConfig = lib.mkBefore includes;
         };
 
+        # Dependencies
         xdg.terminal-exec.enable = true; # Required for spawn terminal
         services.wl-clip-persist.enable = true; # Persistent clipboard
       };
