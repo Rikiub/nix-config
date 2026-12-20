@@ -4,7 +4,7 @@
     includes = with den.aspects; [
       noctalia.shell
       noctalia.greeter
-      gnome-keyring
+      oo7
     ];
 
     nixos = { ... }: {
