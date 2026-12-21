@@ -10,6 +10,7 @@
       xdg = {
         enable = true; # Enable XDG base directories
         mimeApps.enable = true; # Allow aspects to set default apps
+        autostart.enable = true; # Autostart desktop entries on ~/.config/autostart
         localBinInPath = true; # Add ~/.local/bin to PATH.
       };
 
