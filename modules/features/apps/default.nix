@@ -7,6 +7,7 @@
       filelight
       firefox
       ghostty
+      obs-studio
       obsidian
       sonora
       syncthing
