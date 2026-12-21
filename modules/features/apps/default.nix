@@ -3,9 +3,9 @@
   den.aspects.apps = {
     includes = with den.aspects; [
       kde.apps
+      firefox
       discord
       filelight
-      firefox
       ghostty
       obsidian
       sonora
