@@ -1,7 +1,7 @@
 { den, ... }:
 {
   den.aspects.andromeda = {
-    includes = with den.aspects; [ 
+    includes = with den.aspects; [
       terminal
 
       # Dev
