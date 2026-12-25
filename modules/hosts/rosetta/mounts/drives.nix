@@ -3,7 +3,7 @@
     fileSystems = {
       # Data Partition
       ${host.dataDrive.mount} = {
-        device = "/dev/disk/by-uuid/D44E1F374E1F123A";
+        device = "/dev/disk/by-uuid/DC640DFC640DD9E2";
         fsType = "ntfs";
         options = [
           "defaults"
