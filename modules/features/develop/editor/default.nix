@@ -1,6 +1,6 @@
 { den, ... }:
 {
-  den.aspects.editor = {
+  den.aspects.develop.editor = {
     includes = with den.aspects; [
       fresh-editor
       zed-editor

@@ -12,6 +12,7 @@
       home.packages = with pkgs; [
         just
         sops
+        git
       ];
 
       programs.topgrade = {

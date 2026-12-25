@@ -5,8 +5,8 @@
       # AI
       llm-agents
 
-      # Editors
-      editor
+      # Editor
+      develop.editor
 
       # Language
       # kdl

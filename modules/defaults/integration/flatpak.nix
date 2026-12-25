@@ -11,7 +11,7 @@
       imports = [
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
-      services.flatpak.enable = true;
+      services.flatpak.enable = false;
     };
 
     homeManager = { ... }: {
