@@ -2,25 +2,9 @@
 {
   den.aspects.develop = {
     includes = with den.aspects; [
-      # AI
-      llm-agents
-
-      # Editor
+      develop.ai
       develop.editor
-
-      # Language
-      # kdl
-      lsp
-      nix
-      nodejs
-      python
-
-      # VCS
-      git
-
-      # Tools
-      direnv
-      just
+      develop.tools
     ];
   };
 }

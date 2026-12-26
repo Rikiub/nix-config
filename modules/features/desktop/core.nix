@@ -12,7 +12,7 @@
     };
 
     oo7-keyring.nixos = { lib, ... }: {
-      services.gnome.gnome-keyring.enable = lib.mkForce false; # Ensure gnome-keyring is off
+      services.gnome.gnome-keyring.enable = lib.mkForce false; # Ensure gnome-keyring is disabled
 
       services.oo7.enable = true;
       security = {
