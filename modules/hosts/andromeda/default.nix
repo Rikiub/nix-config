@@ -3,8 +3,6 @@
   den.aspects.andromeda = {
     includes = with den.aspects; [
       terminal
-
-      # Dev
       develop.tools
     ];
   };

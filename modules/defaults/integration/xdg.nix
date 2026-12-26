@@ -6,12 +6,20 @@
       nix.settings.use-xdg-base-directories = true;
     };
 
-    homeManager = { config, ... }: {
+    homeManager = { config, pkgs, ... }: {
       xdg = {
         enable = true; # Enable XDG base directories
         mimeApps.enable = true; # Allow aspects to set default apps
         autostart.enable = true; # Autostart desktop entries on ~/.config/autostart
         localBinInPath = true; # Add ~/.local/bin to PATH.
+        portal = {
+          enable = true;
+          xdgOpenUsePortal = true;
+          
+          # Generic default portal
+          extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
+          config.common.default = "gtk";
+        };
       };
 
       home = {

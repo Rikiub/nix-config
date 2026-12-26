@@ -7,11 +7,11 @@
   };
 
   den.default = {
-    nixos = { ... }: {
+    nixos = { host, ... }: {
       imports = [
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
-      services.flatpak.enable = false;
+      services.flatpak.enable = if host.wsl.enable then false else true; # Disabled on WSL
     };
 
     homeManager = { ... }: {
