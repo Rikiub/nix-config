@@ -47,7 +47,7 @@
     };
     sonora = {
       url = "github:sonorahq/sonora/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
       url = "github:Mic92/sops-nix";

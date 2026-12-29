@@ -3,7 +3,10 @@
 { inputs, ... }:
 {
   flake-file.inputs = {
-    sonora.url = "github:sonorahq/sonora/stable";
+    sonora = {
+      url = "github:sonorahq/sonora/stable";
+      inputs.nixpkgs.autoFollow = false;
+    };
   };
 
   den.aspects.sonora = {
