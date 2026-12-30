@@ -7,6 +7,13 @@
     den = {
       url = "github:denful/den";
     };
+    determinate = {
+      url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+      inputs.nix.inputs = {
+        flake-parts.follows = "flake-parts";
+        git-hooks-nix.inputs.nixpkgs.follows = "nixpkgs";
+      };
+    };
     flake-file = {
       url = "github:denful/flake-file";
     };
