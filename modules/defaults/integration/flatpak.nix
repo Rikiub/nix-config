@@ -11,7 +11,7 @@
       imports = [
         inputs.nix-flatpak.nixosModules.nix-flatpak
       ];
-      services.flatpak.enable = if host.wsl.enable then false else true; # Disabled on WSL
+      services.flatpak.enable = if host.wsl.enable then false else true;
     };
 
     homeManager = { ... }: {
