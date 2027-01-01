@@ -40,4 +40,5 @@ layout {
 	}
 
 	background-color "transparent"
+	fullscreen-backdrop-color "transparent"
 }

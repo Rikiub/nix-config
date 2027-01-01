@@ -10,7 +10,7 @@ window-rule {
 	open-floating true
 }
 
-// block out password managers from screen capture.
+// Block out password managers from screen capture.
 window-rule {
 	match app-id=r#"^org\.keepassxc\.KeePassXC$"#
 	match app-id=r#"^org\.gnome\.World\.Secrets$"#

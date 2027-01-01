@@ -9,17 +9,11 @@ binds {
 	Mod+I { focus-workspace-up; }
 
 	// Move
-	Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
-	Mod+Ctrl+Page_Up { move-column-to-workspace-up; }
+	Mod+Ctrl+S { move-column-to-new-workspace-below; }
+	Mod+Ctrl+W { move-column-to-new-workspace-above; }
 
-	Mod+Ctrl+U { move-column-to-workspace-down; }
-	Mod+Ctrl+I { move-column-to-workspace-up; }
-
-	Mod+Shift+Page_Down { move-workspace-down; }
-	Mod+Shift+Page_Up { move-workspace-up; }
-
-	Mod+Shift+U { move-workspace-down; }
-	Mod+Shift+I { move-workspace-up; }
+	Mod+Ctrl+Page_Down { move-column-to-new-workspace-below; }
+	Mod+Ctrl+Page_Up { move-column-to-new-workspace-above; }
 
 	//// WHEEL
 
